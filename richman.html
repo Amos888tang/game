@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我要變大富翁</title><style>body{background:#101418;color:#d4af6a;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;font-size:20px}</style></head><body><div id="msg">遊戲載入中…</div><script>
+(async()=>{try{const N=6;let s='';for(let i=0;i<N;i++){const r=await fetch('richman/part'+i+'.txt');if(!r.ok)throw new Error(r.status);s+=await r.text();}
+const bytes=Uint8Array.from(atob(s),c=>c.charCodeAt(0));const html=new TextDecoder().decode(bytes);
+document.open();document.write(html);document.close();}catch(e){document.getElementById('msg').textContent='載入失敗，請重新整理';}})();
+</script></body></html>
